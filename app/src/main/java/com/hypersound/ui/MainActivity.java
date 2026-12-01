@@ -40,8 +40,18 @@ public class MainActivity extends AppCompatActivity {
     private static final int REQ_PICK = 1001;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
-        DynamicColors.applyToActivityIfAvailable(this);
         super.onCreate(savedInstanceState);
+        try {
+            DynamicColors.applyToActivityIfAvailable(this);
+        } catch (Throwable ignored) {}
+        try {
+            initUi();
+        } catch (Throwable t) {
+            showError(t);
+        }
+    }
+
+    private void initUi() {
         setContentView(R.layout.activity_main);
         prefs = PrefsProvider.get(this);
 
@@ -59,6 +69,17 @@ public class MainActivity extends AppCompatActivity {
                 startService(new Intent(this, FloatingBarService.class));
             }
         });
+    }
+
+    private void showError(Throwable t) {
+        try {
+            new androidx.appcompat.app.AlertDialog.Builder(this)
+                    .setTitle("HyperSound error")
+                    .setMessage(android.util.Log.getStackTraceString(t))
+                    .setPositiveButton("OK", (d, w) -> finish())
+                    .setCancelable(false)
+                    .show();
+        } catch (Throwable ignored) {}
     }
 
     private void preview(String path) {
