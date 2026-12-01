@@ -31,6 +31,7 @@ jobs:
 
       - name: Build debug APK
         run: |
+          set -o pipefail
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace 2>&1 | tee build.log
           echo "=== BUILD EXIT: ${PIPESTATUS[0]} ==="
@@ -41,6 +42,16 @@ jobs:
         with:
           name: build-log
           path: build.log
+
+      - name: Push build log to ci-logs branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b ci-logs
+          git add build.log
+          git commit -m "ci log ${{ github.run_id }}" || true
+          git push -f origin ci-logs || true
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
