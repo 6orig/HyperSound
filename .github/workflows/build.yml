@@ -1,5 +1,8 @@
 name: Build APK
 
+permissions:
+  contents: write
+
 on:
   push:
     branches: [ main, arena/** ]
@@ -45,13 +48,15 @@ jobs:
 
       - name: Push build log to ci-logs branch
         if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b ci-logs
           git add build.log
           git commit -m "ci log ${{ github.run_id }}" || true
-          git push -f origin ci-logs || true
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ci-logs || true
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
