@@ -90,22 +90,26 @@ public class HyperSoundModule {
                         });
             } catch (Throwable ignored) {}
             // interceptKeyBeforeDispatching: power key -> lock/unlock heuristics
+            // (WindowManagerPolicy is hidden API — hook via Method reflection to avoid compile-time ref)
             try {
-                XposedHelpers.findAndHookMethod(pwm, "interceptKeyBeforeDispatching",
-                        android.view.WindowManagerPolicy.WindowManagerFuncs.class,
-                        android.view.KeyEvent.class, int.class,
-                        new XC_MethodHook() {
-                            @Override
-                            protected void afterHookedMethod(MethodHookParam param) {
-                                try {
-                                    android.view.KeyEvent ev = (android.view.KeyEvent) param.args[1];
+                for (Method m : pwm.getDeclaredMethods()) {
+                    if (!m.getName().equals("interceptKeyBeforeDispatching")) continue;
+                    XposedBridge.hookMethod(m, new XC_MethodHook() {
+                        @Override
+                        protected void afterHookedMethod(MethodHookParam param) {
+                            try {
+                                Object evObj = param.args[1];
+                                if (evObj instanceof android.view.KeyEvent) {
+                                    android.view.KeyEvent ev = (android.view.KeyEvent) evObj;
                                     if (ev.getKeyCode() == android.view.KeyEvent.KEYCODE_POWER
                                             && ev.getAction() == android.view.KeyEvent.ACTION_UP) {
                                         playCustom(lp, SoundEvent.LOCK);
                                     }
-                                } catch (Throwable ignored) {}
-                            }
-                        });
+                                }
+                            } catch (Throwable ignored) {}
+                        }
+                    });
+                }
             } catch (Throwable ignored) {}
             XposedBridge.log("[HyperSound] PhoneWindowManager hooks installed");
         } catch (Throwable t) {
