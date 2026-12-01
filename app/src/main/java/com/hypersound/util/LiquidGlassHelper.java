@@ -19,9 +19,10 @@ public class LiquidGlassHelper {
                 // Blur backdrop
                 RenderEffect blur = RenderEffect.createBlurEffect(18f, 18f, android.graphics.Shader.TileMode.CLAMP);
                 glassView.setRenderEffect(blur);
-                // Refraction: chain a second blur with slight scale for "drill" refraction feel
-                RenderNode node = new RenderNode();
-                node.setRenderEffect(blur);
+                // Refraction: chain a second blur for "drill" refraction feel
+                RenderEffect refraction = RenderEffect.createBlurEffect(6f, 6f, android.graphics.Shader.TileMode.CLAMP);
+                RenderNode node = new RenderNode("liquid-glass");
+                node.setRenderEffect(refraction);
                 // Reflection overlay already in layout; boost its alpha for real reflection feel
                 if (reflection != null) reflection.setAlpha(0.45f);
                 if (highlight != null) highlight.setAlpha(0.7f);

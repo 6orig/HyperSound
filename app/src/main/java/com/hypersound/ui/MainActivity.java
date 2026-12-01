@@ -20,7 +20,7 @@ import com.google.android.material.slider.Slider;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.google.android.material.color.DynamicColors;
 
-import com.hypersound.R;
+import com.hypersound.xposed.R;
 import com.hypersound.service.FloatingBarService;
 import com.hypersound.util.AnimationHelper;
 import com.hypersound.util.PrefsProvider;

@@ -316,10 +316,10 @@ public class HyperSoundModule {
 
     private static String getCustomSound(XC_LoadPackage.LoadPackageParam lp, SoundEvent ev) {
         try {
-            Context ctx = XposedHelpers.callMethod(
-                    XposedHelpers.callStaticMethod(
-                            XposedHelpers.findClass("android.app.ActivityThread", lp.classLoader),
-                            "currentApplication"), "getApplicationContext");
+            Object app = XposedHelpers.callStaticMethod(
+                    XposedHelpers.findClass("android.app.ActivityThread", lp.classLoader),
+                    "currentApplication");
+            Context ctx = (Context) XposedHelpers.callMethod(app, "getApplicationContext");
             if (ctx == null) return null;
             SharedPreferences prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
             if (!prefs.getBoolean(ev.name() + "_enabled", false)) return null;

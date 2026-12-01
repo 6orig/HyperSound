@@ -13,12 +13,13 @@ public class AnimationHelper {
     public static void bounce(View v) {
         if (v == null) return;
         v.animate().cancel();
-        ObjectAnimator s = ObjectAnimator.ofPropertyValues(v,
-                PropertyValuesHolder.ofFloat("scaleX", 1f, 0.88f, 1.08f, 1f),
-                PropertyValuesHolder.ofFloat("scaleY", 1f, 0.88f, 1.08f, 1f));
-        s.setDuration(320);
-        s.setInterpolator(new OvershootInterpolator(2.2f));
-        s.start();
+        ObjectAnimator sx = ObjectAnimator.ofFloat(v, "scaleX", 1f, 0.88f, 1.08f, 1f);
+        ObjectAnimator sy = ObjectAnimator.ofFloat(v, "scaleY", 1f, 0.88f, 1.08f, 1f);
+        AnimatorSet set = new AnimatorSet();
+        set.playTogether(sx, sy);
+        set.setDuration(320);
+        set.setInterpolator(new OvershootInterpolator(2.2f));
+        set.start();
     }
 
     public static void springIn(View v) {

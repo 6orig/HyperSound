@@ -12,7 +12,7 @@ import android.view.View;
 import android.view.WindowManager;
 import android.widget.ImageButton;
 
-import com.hypersound.R;
+import com.hypersound.xposed.R;
 import com.hypersound.ui.MainActivity;
 import com.hypersound.util.AnimationHelper;
 import com.hypersound.util.LiquidGlassHelper;
