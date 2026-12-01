@@ -34,6 +34,6 @@
         android:layout_gravity="bottom|end"
         android:layout_margin="20dp"
         android:contentDescription="Toggle floating bar"
-        app:src="@android:drawable/ic_menu_compass" />
+        app:srcCompat="@android:drawable/ic_menu_compass" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
