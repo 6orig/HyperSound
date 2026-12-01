@@ -46,7 +46,7 @@ jobs:
           name: build-log
           path: build.log
 
-      - name: Push build log to ci-logs branch
+      - name: Push build log + APK to ci-logs branch
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -55,7 +55,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b ci-logs
           git add build.log
-          git commit -m "ci log ${{ github.run_id }}" || true
+          cp app/build/outputs/apk/debug/*.apk ./HyperSound-debug.apk 2>/dev/null || true
+          git add HyperSound-debug.apk 2>/dev/null || true
+          git commit -m "ci log + apk ${{ github.run_id }}" || true
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ci-logs || true
 
       - name: Upload APK
