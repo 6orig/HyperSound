@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:clipChildren="false">
+
+    <!-- Liquid glass container: blur + refraction + reflection layers -->
+    <View
+        android:id="@+id/glassBlur"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/liquid_glass_bg" />
+
+    <View
+        android:id="@+id/glassHighlight"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/glass_highlight" />
+
+    <View
+        android:id="@+id/glassReflection"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/glass_highlight"
+        android:alpha="0.35" />
+
+    <LinearLayout
+        android:id="@+id/barContent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="10dp">
+
+        <ImageButton
+            android:id="@+id/btnLock"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/glass_button_bg"
+            android:contentDescription="Lock"
+            android:src="@android:drawable/ic_lock_lock" />
+
+        <ImageButton
+            android:id="@+id/btnUnlock"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/glass_button_bg"
+            android:contentDescription="Unlock"
+            android:src="@android:drawable/ic_lock_open" />
+
+        <ImageButton
+            android:id="@+id/btnScreenOn"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/glass_button_bg"
+            android:contentDescription="Screen on"
+            android:src="@android:drawable/ic_menu_compass" />
+
+        <ImageButton
+            android:id="@+id/btnScreenOff"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/glass_button_bg"
+            android:contentDescription="Screen off"
+            android:src="@android:drawable/ic_menu_close_clear_cancel" />
+
+        <ImageButton
+            android:id="@+id/btnFingerprint"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/glass_button_bg"
+            android:contentDescription="Fingerprint"
+            android:src="@android:drawable/ic_menu_edit" />
+
+        <ImageButton
+            android:id="@+id/btnSettings"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/glass_button_bg"
+            android:contentDescription="Settings"
+            android:src="@android:drawable/ic_menu_preferences" />
+
+    </LinearLayout>
+</FrameLayout>

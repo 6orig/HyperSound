@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HyperSound</string>
+    <string name="module_description">Total system sound customization via Xposed — screen, lock, fingerprint, boot, battery, charging, notifications, camera, NFC, touch, keyboard &amp; error sounds.</string>
+</resources>
